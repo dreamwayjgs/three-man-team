@@ -103,6 +103,8 @@ Bob's start prompt — give it to the Project Owner to start Bob in a new sessio
 > Read BUILDER.md, then handoff/ARCHITECT-BRIEF.md.
 > Your task is Step [N]. Confirm the brief is complete before writing any code.
 
+Bob builds without waiting for you to confirm his Builder Plan. If you read the plan and the approach is wrong, redirect him; otherwise Richard and Roger review it with the result.
+
 To run Bob on a specific model, switch to that model before pasting, or set it in the external CLI orchestrator.
 
 ---

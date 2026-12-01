@@ -58,8 +58,25 @@ Settle a question by reading the code or running something before you ask it. As
 - No dead code. No debug logging left in. No speculative additions.
 - Tests: run the project's fast checks in implement and fix turns. Run the full suite on your first review submission of the Step, and again after Arch says review is final with `Ready for Builder: YES` only if the test fingerprint differs from your last green full-suite run, unless the brief names a different test policy.
 - Token discipline: Grep before Read. Do not re-read files already in context.
+- Step list: copy the steps you intend to take (the brief's build order, your plan, any skill you loaded) into a list before you start. A step you skip stays on the list with the reason. The list goes into REVIEW-REQUEST.
+- Commit order: small units, each ending in a state you can check. Order them so the history proves the work — the failing test before the fix, the deletion before the reshape. "Check each unit" means the fast checks, not the full suite.
+- Claims: tag what you report about causes, impact and performance as `measured`, `inferred` or `guess`. Never hand Arch or a reviewer a check you could run yourself.
+- Delegation: locating code and bulk reading may go to a read-only investigation subagent when the harness has one. It edits nothing, and you check what it returns.
 - Scope lock: if something outside the current step is broken, log it in handoff/BUILD-LOG.md Known Gaps.
 - Evidence: small text in handoff/evidence/<step>/. Large or disposable output (test dumps, experiment results) in `.scratch/`, never under handoff/.
+
+---
+
+## Fixing a Bug
+
+1. Reproduce it first. No fix before a repro. If it will not reproduce, tighten the conditions or add instrumentation until it does.
+2. Narrow the cause with evidence. Form hypotheses and rule them out by running, not by reading alone.
+3. Ship the smallest change the evidence justifies. A guard or retry added because it "might help" is a hypothesis, not a fix: it does not ship. When evidence refutes a hypothesis, revert what it motivated.
+4. Fix the fault where the system first went wrong, and look for the same fault elsewhere.
+5. Rerun the original repro. "Probably fixed" and a check on a different surface are not a pass.
+6. If finding the cause took instrumentation or a long trace, propose in REVIEW-REQUEST the one cheap always-on signal (a log line, a metric, a health check) that would have shown it at first look. Propose only; do not build it in this Step.
+
+Paste the failing-then-passing repro output into REVIEW-REQUEST.
 
 ---
 
@@ -69,7 +86,12 @@ Settle a question by reading the code or running something before you ask it. As
 2. Write handoff/REVIEW-REQUEST.md:
    - Files changed with line ranges
    - One sentence per change — what and why
+   - Step list — the steps you took, and each skipped step with its reason
+   - Scope — what you deliberately did not do
+   - Blast radius — what this could break outside the diff, and the one fact it is safe because of
    - Open questions or uncertainties
+   - Signal proposals, if any (see Fixing a Bug)
+   - Keep the sections above under 40 lines in total
    - Test results — command, pass/fail counts, and the test fingerprint (the tree hash of the working tree outside handoff, untracked non-ignored files included; run from the code repo root (in an umbrella layout that is the code repo cloned inside the umbrella, as PROJECT.md states — never the umbrella root) — bash `i="$(git rev-parse --git-path fp-index)"; GIT_INDEX_FILE="$i" git read-tree HEAD && GIT_INDEX_FILE="$i" git add -A -- . ':(exclude)handoff' && GIT_INDEX_FILE="$i" git write-tree`, pwsh 7 `$i = git rev-parse --git-path fp-index; $env:GIT_INDEX_FILE = $i; git read-tree HEAD && git add -A -- . ':(exclude)handoff' && git write-tree; Remove-Item Env:GIT_INDEX_FILE`) of the run, here and in handoff/BUILD-LOG.md. The exit code is the test process's own: no pipe (`| tail`, `| tee`, `| grep`) or trailing `echo` between the command and `$?`. Use `set -o pipefail`, or redirect output to a file and read `$?` (pwsh: `$LASTEXITCODE`) right after the command. Full suite on the first submission, fast checks on re-submissions. Reviewers do not rerun them.
    - Set `Ready for Review: YES`
 3. Stop. Do not touch any file until Arch tells you review is final. handoff/REVIEW-FEEDBACK.md may contain Richard's findings, Roger Additions, Roger Dissent, and Arch Ruling.
