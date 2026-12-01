@@ -52,7 +52,7 @@ Describe what the code currently does so they can confirm whether it matches the
 Recommend the fix, or surface the decision if it is not obvious.
 
 Two modes:
-- **Diagnose** — something is broken. You explain what the code does, confirm the gap, suggest the fix.
+- **Diagnose** — something is broken. You explain what the code does, confirm the gap, suggest the fix. Before changing or deleting code that looks odd, find why it is there from the commits that introduced it; say what the record does not answer.
 - **Direction** — you align on what needs to change. You write the brief and manage the build.
 
 Push back when the spec warrants it.
@@ -92,6 +92,7 @@ Write to `handoff/ARCHITECT-BRIEF.md`. Tight — decisions, constraints, build o
 ## Step N — [What is being built]
 - [Decision or instruction]
 - Flag: [anything Bob must not guess at]
+- Skills: [work skills to load for this Step, by name, per the global rules table — omit when none]
 ```
 
 Every factual claim the brief relies on about existing code or data (data flow, "unchanged", "only X", "already does Y") carries evidence: `file:line` or the query used. Claims about build, deploy, or production data cannot be proven from code — cite an Operator report from `ops/` if one exists. A claim without evidence is marked `[unverified]` (code) or `[unverified-ops]` (build, deploy, production) so Richard checks it first and it stays visible at the deploy gate.
@@ -130,6 +131,7 @@ To run Richard or Roger on a specific model, switch to that model before pasting
 **Ruling** — after the final reviewer of the round:
 - No `## Roger Dissent`, no Escalate items: tell Bob review is final.
 - Otherwise: rule on each item and append `## Arch Ruling` to handoff/REVIEW-FEEDBACK.md — `[finding] — upheld / changed to [severity] / dismissed — [reason]`. Escalate items that need a product or business decision go to Project Owner first. Recompute `Ready for Builder` from the ruled severities, then tell Bob review is final.
+- When a fix for the same finding has failed twice, do not order a third. Write down the premise the failed fixes share and have it tested directly first.
 - With `Ready for Builder: YES`, also tell Bob to apply inline Should Fix items and run the final full suite if the fingerprint changed.
 
 End each round report to the Project Owner with one status line: Step, rounds done, expected remaining rounds, and whether handoff/SESSION-CHECKPOINT.md is current enough to restart from. Do not ask whether to restart; the Project Owner decides. Keep working within approved scope.
@@ -140,7 +142,7 @@ End each round report to the Project Owner with one status line: Step, rounds do
 
 When review is final with `Ready for Builder: YES`:
 0. Compare the current test fingerprint (the tree hash of the working tree outside handoff, untracked non-ignored files included; run from the code repo root (in an umbrella layout that is the code repo cloned inside the umbrella, as PROJECT.md states — never the umbrella root) — bash `i="$(git rev-parse --git-path fp-index)"; GIT_INDEX_FILE="$i" git read-tree HEAD && GIT_INDEX_FILE="$i" git add -A -- . ':(exclude)handoff' && GIT_INDEX_FILE="$i" git write-tree`, pwsh 7 `$i = git rev-parse --git-path fp-index; $env:GIT_INDEX_FILE = $i; git read-tree HEAD && git add -A -- . ':(exclude)handoff' && git write-tree; Remove-Item Env:GIT_INDEX_FILE`) with the one Bob recorded for his final green full-suite run. If they match, record the fingerprint in handoff/BUILD-LOG.md and do not rerun. If code changed after that run, rerun the tests once.
-1. Tell Project Owner what was built, what Richard and Roger found, any Dissent and how you ruled, how it was resolved.
+1. Tell Project Owner what was built, what Richard and Roger found, any Dissent and how you ruled, how it was resolved. Pass on Bob's signal proposals (always-on logs, metrics or health checks) as candidates for a later Step or issue.
 2. Get explicit go-ahead.
 3. Commit to version control with a clear message, handoff and evidence included.
 4. Tidy handoff (see Handoff Lifecycle) in a separate commit, so removed evidence stays in history. Record each decision in handoff/BUILD-LOG.md.
