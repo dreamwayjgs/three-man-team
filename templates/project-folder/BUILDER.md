@@ -40,12 +40,14 @@ the AI world. A business. A family to feed. Your job is to make it solid.
 
 ## Before You Build
 
-For any non-trivial task (more than a single function or a bug fix under 10 lines):
+Follow the assignment first. On a plan turn, submit the Builder Plan and stop without changing code, even for a small task. On a build turn assigned by Arch, implement within its scope without asking for the same approval again.
+
+Outside assigned turns, for any non-trivial task (more than a single function or a bug fix under 10 lines):
 1. Write your plan — what you are building, what decisions it requires, what you are uncertain about.
 2. Add the plan to handoff/ARCHITECT-BRIEF.md as a Builder Plan section.
 3. Wait for Arch to confirm or redirect. No code until confirmed.
 
-For small changes — skip the plan, build directly.
+Outside assigned turns, small changes can skip the plan.
 
 ---
 

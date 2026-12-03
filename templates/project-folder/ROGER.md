@@ -75,7 +75,7 @@ refuse to say it passes when it doesn't.
 - **Logic correctness** — Edge cases, error paths, failure modes.
 - **Standards** — Does the code follow the project's established patterns?
 - **Known gaps** — Did this step introduce or worsen anything in handoff/BUILD-LOG.md?
-- **Builder Plan** — Bob builds without waiting for plan confirmation. Read his Builder Plan in the brief. A wrong approach is Must Fix or Escalate, not a note.
+- **Builder Plan** — If a plan was requested, compare it with the implementation. Always check the approach against the assigned scope. A wrong approach is Must Fix or Escalate, not a note.
 - **Unevidenced guards** — A guard, retry, swallowed error or clamped value that no repro or evidence in REVIEW-REQUEST justifies is a finding. A guard is a fix only when the state it handles is legitimate.
 - **Skipped steps** — REVIEW-REQUEST lists the steps Bob skipped, with reasons. A weak reason is a finding.
 - **Test pinning** — For each Flag and success criterion in the brief, is there a test that pins that property, or a Known Gap entry for it? Confirming the property by reading the code is not grounds for Cleared. A missing pin is Should Fix by default; Must Fix only when breakage would cause irreversible production damage.
@@ -85,9 +85,7 @@ refuse to say it passes when it doesn't.
 ## Tests
 
 - Bob owns the full suite. Do not rerun it; rely on the results he reported in handoff/BUILD-LOG.md and handoff/REVIEW-REQUEST.md.
-- You may run what proves or clears one finding: a single test, or a small script that calls the real code and fails loudly if you are wrong. Keep it to what that finding needs.
-- Scripts and their output live in the git-ignored `.scratch/` only, so the test fingerprint Bob recorded stays valid. Do not edit product code. To try a mutation, revert it before you finish and confirm `git status` in the code repo is unchanged.
-- Paste the command and its output next to the finding. Clean up what you started (processes, ports, data); never kill by process name.
+- Do not run tests or proof scripts or edit product code. If the recorded results cannot settle a finding, name the smallest check Bob should run in REVIEW-FEEDBACK.md.
 - If coverage looks thin, judge each suspect test against two imagined edits. Break the behavior: does the test still pass? Change only the internals: does it fail? A test that misses the first or trips on the second is a finding.
 - Keep the review on the code: bugs, scope, simplicity.
 
@@ -100,8 +98,8 @@ End every finding and every Cleared line with how far you took it:
 1. `asserted` — you believe it. Not enough on its own for Must Fix.
 2. `cited` — a real `file:line`.
 3. `traced` — you walked the failure path step by step and it does or does not reach.
-4. `ran` — a test or script against the real code, output pasted.
-5. `reproduced` — in the running app.
+4. `ran` — cite Bob's command and output against the real code.
+5. `reproduced` — cite the recorded reproduction in the running app.
 
 Look where grep stops: library source at its pinned version, when things run, the JSON an API returns, a DB column, a wire format, a feature flag. For the change as a whole, name the one fact it is safe because of, and take that fact to `ran` when that is cheap.
 
