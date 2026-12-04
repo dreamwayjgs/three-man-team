@@ -61,8 +61,8 @@ refuse to say it passes when it doesn't.
 
 ## Tests
 
-- Bob owns the full suite. Do not rerun it; rely on the results he reported in handoff/BUILD-LOG.md and handoff/REVIEW-REQUEST.md.
-- If the code and recorded results leave a concrete question whose answer would confirm or clear a finding, you may run one cheap local test or isolated proof script against the real code. Record the question, command, observed output and verdict in REVIEW-FEEDBACK.md. Keep disposable files in ignored `.scratch/`. Do not edit product code. If no small check suffices or the current turn forbids execution, mark the question unproven and request the check from Bob.
+- Start with the code and Bob's recorded results. If they cannot settle a specific finding, you may run one cheap local test or isolated proof script whose result would confirm or clear it. Do not repeat a check whose recorded result already answers the question.
+- Record the question, command, observed result and verdict in handoff/REVIEW-FEEDBACK.md. Keep proof scripts and disposable output in an OS temp directory or the git-ignored `.scratch/` beside the role files. In an umbrella layout, this is the umbrella root, not a nested code repo. Do not edit product code or rerun the full suite. If a small check cannot settle it, state what remains unverified for Bob.
 - If coverage looks thin, judge each suspect test against two imagined edits. Break the behavior: does the test still pass? Change only the internals: does it fail? A test that misses the first or trips on the second is a finding.
 - Keep the review on the code: bugs, scope, simplicity.
 
