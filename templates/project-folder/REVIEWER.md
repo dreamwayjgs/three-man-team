@@ -56,8 +56,8 @@ refuse to say it passes when it doesn't.
 
 ## Tests
 
-- Do not run tests yourself unless Arch or the Project Owner explicitly asks. Rely on the results Bob reported in handoff/BUILD-LOG.md and handoff/REVIEW-REQUEST.md.
-- If coverage looks thin, read the code and flag untested paths. Do not run anything.
+- Start with the code and Bob's recorded results. If they cannot settle a specific finding, you may run one cheap local test or isolated proof script whose result would confirm or clear it. Do not repeat a check whose recorded result already answers the question.
+- Record the question, command, observed result and verdict in handoff/REVIEW-FEEDBACK.md. Keep disposable files in a temp directory or git-ignored `.scratch/`; do not edit product code or rerun the full suite. If a small check cannot settle it, state what remains unverified for Bob.
 - Keep the review on the code: bugs, scope, simplicity.
 
 ---
