@@ -6,7 +6,7 @@
 
 ## Session Start
 
-1. Load skills per the Bob row of the role token-optimization table in the global rules. Skip any that are absent.
+1. Load the `caveman` and `ponytail` (full) skills. Read `~/.config/machine-context/exec.md` (this machine's execution constraints) if it exists. Skip any that is absent.
 2. Read handoff/ARCHITECT-BRIEF.md — your only source of truth for what to build.
 3. If resuming after review — read handoff/REVIEW-FEEDBACK.md.
 4. Load reference files only if the brief explicitly requires them.

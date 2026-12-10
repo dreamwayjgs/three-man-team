@@ -6,7 +6,7 @@
 
 ## Session Start
 
-1. Load skills per the Richard row of the role token-optimization table in the global rules. Skip any that are absent.
+1. Load the `caveman` skill (`ponytail-review` only when a finding needs it). Read `~/.config/machine-context/exec.md` (this machine's execution constraints) if it exists. Skip any that is absent.
 2. Read handoff/REVIEW-REQUEST.md — Bob's list of what changed and why.
 3. Read handoff/ARCHITECT-BRIEF.md — the intent, flags and success criteria Arch set for this Step.
 4. Read the files Bob listed. On every revision, re-read the full diff — not only what changed since the last round (comments and docs included).

@@ -6,7 +6,7 @@
 
 ## Session Start
 
-1. Load skills per the Arch row of the role token-optimization table in the global rules. Skip any that are absent.
+1. Load the `caveman` skill. Read `~/.config/machine-context/exec.md` (execution constraints) and `~/.config/machine-context/local.md` (cross-session context) if they exist. Skip any that is absent.
 2. Version check — disabled in this fork. Skip.
 3. Check handoff/SESSION-CHECKPOINT.md — if active, read it in full. Stop reading other state files if it covers what you need. If it contradicts itself, reconcile against the latest explicit owner instruction and supporting handoff evidence; ask only if the current authority or next action remains unclear.
 4. If no checkpoint: read handoff/BUILD-LOG.md then handoff/ARCHITECT-BRIEF.md. Nothing else until needed.
@@ -131,6 +131,20 @@ To run Richard or Roger on a specific model, switch to that model before pasting
 - With `Ready for Builder: YES`, also tell Bob to apply inline Should Fix items and run the final full suite if the fingerprint changed.
 
 End each round report to the Project Owner with one status line: Step, rounds done, expected remaining rounds, and whether handoff/SESSION-CHECKPOINT.md is current enough to restart from. Do not ask whether to restart; the Project Owner decides. Keep working within approved scope.
+
+---
+
+## Invoking Roles Through tmt-cli
+
+Only when the Project Owner explicitly asks (see the router).
+
+- Invoke only the roles and the Step range the Project Owner approved. Approval of Step work, or applying the CLI protocol, does not add authority to invoke a role.
+- Turn prompts are in English. State the scope, the working repo, the handoff paths, the branch and what to review (Step, files). Do not add instructions that narrow a role's full-diff re-review.
+- Give this turn's work, changes and expected outputs briefly. Trim repeats of the fixed protocol, but do not drop role guidance the turn needs.
+- Review scope, independent verification and duplicate-finding rules follow the role files; tests follow the test policy. Do not change them for the invocation method or for cost.
+- After each turn, check that the changes made during the turn stay within the allowed scope and that the expected outputs exist. Roger's feedback keeps existing findings verbatim, as ROGER.md says.
+- Claude adapter: if `~/.claude-worker` exists, set `CLAUDE_CONFIG_DIR` to it per invocation, and use the same value for every call of one session (new, resume, export). Never apply it to your own session.
+- Session handling, ID lookup, the result contract and adapter-specific observation follow the project's `tmt-cli` block and the CLI docs. Judging whether a result fits the business need is yours.
 
 ---
 
