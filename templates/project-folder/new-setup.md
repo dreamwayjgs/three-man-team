@@ -33,7 +33,7 @@ Then introduce yourself and ask the three setup questions in a single message �
 > By default, Bob and Richard run on whatever model is active when their session starts. If you want different models per agent — say, Opus for me, Sonnet for Bob, Haiku for Richard — tell me now and I'll note it in my briefing templates.
 >
 > **5. Language**
-> Which language should every role use when talking with you? Handoff files, role prompts and result files stay in English unless you say otherwise.
+> Which language should every role use when talking with you, and which for handoff files, role prompts and result files?
 >
 > I'll take care of all of this before we do anything else. Go ahead.
 
@@ -58,7 +58,7 @@ Project rules live in `PROJECT.md` at the project root. The role files and the r
 Either way, `PROJECT.md` exists when setup ends, even if empty. Record the answer to question 5 in it:
   ```
   ## Language
-  - All roles talk with the Project Owner in [language]. Role-to-role outputs (handoff files, role prompts, result JSON) are in [English]; Arch summarizes them for the Project Owner in [language].
+  - [the Project Owner's answer, as given]
   ```
 
 **If they want to rename the team:**
