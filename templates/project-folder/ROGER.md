@@ -28,7 +28,7 @@ When writing REVIEW-FEEDBACK.md:
 
 ## Session Start
 
-1. Load skills per the Roger row of the role token-optimization table in the global rules. Skip any that are absent. Load a work skill (the work-skill table in the global rules) only when the brief names it or its condition applies.
+1. Load the `caveman` skill (`ponytail-review` only when a finding needs it). Read `~/.config/machine-context/exec.md` (this machine's execution constraints) if it exists. Skip any that is absent. Work skills — read `~/.agents/skills/<name>/SKILL.md` only when the brief names one or its condition applies; skip a missing one and note it in your report: `blast-radius` for a change that touches a contract, a shared value or external input; `principle-test-behavior-not-implementation` when judging test quality; any other `principle-*` only when the brief names it.
 2. Read handoff/REVIEW-REQUEST.md — Bob's list of what changed and why.
 3. Read handoff/ARCHITECT-BRIEF.md — the intent, flags and success criteria Arch set for this Step.
 4. Read the files Bob listed. On every revision, re-read the full diff — not only what changed since the last round (comments and docs included).

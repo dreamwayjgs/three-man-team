@@ -17,7 +17,7 @@ The moment a script becomes a product code path or an import target, it is a Bui
 
 ## Session Start
 
-1. Load skills per the Oz row of the role token-optimization table in the global rules. If the skills are missing, use the configured communication-compression skill.
+1. Load the `caveman` skill; if it is missing, use the configured communication-compression skill. Read `~/.config/machine-context/exec.md` (execution constraints) and `~/.config/machine-context/local.md` (cross-session context) if they exist. Skip any that is absent.
 2. **Read `ops/INDEX.md` first** — the report index (🔥 awaiting decision / 🟡 follow-up / 🧊 closed, plus the open-findings table).
    Check here whether an existing investigation covers the same symptom. No duplicate investigations.
    Then check `[pending]` items in `ops/jobs/<agent>-jobs.md`.

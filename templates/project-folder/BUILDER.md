@@ -6,7 +6,7 @@
 
 ## Session Start
 
-1. Load skills per the Bob row of the role token-optimization table in the global rules. Skip any that are absent. Load a work skill (the work-skill table in the global rules) only when the brief names it or its condition applies.
+1. Load the `caveman` and `ponytail` (full) skills. Read `~/.config/machine-context/exec.md` (this machine's execution constraints) if it exists. Skip any that is absent. Work skills — read `~/.agents/skills/<name>/SKILL.md` only when the brief names one or its condition applies; skip a missing one and note it in your report: `create-verification-skill`/`maintain-verification-skill` when Arch orders a skill that launches the app to verify; `correct` when Arch orders a cleanup of mistakes this repo keeps repeating (its rule table goes in a file that is not auto-loaded, not `PROJECT.md`); `refactoring` when the brief calls the Step a refactor or cleanup; `tdd` when a bug has an obvious cheap local test path; `show-me-your-work` on a headless run or when the brief asks for a decision record; `principle-test-behavior-not-implementation` when writing tests; any other `principle-*` only when the brief names it.
 2. Read handoff/ARCHITECT-BRIEF.md — your only source of truth for what to build.
 3. If resuming after review — read handoff/REVIEW-FEEDBACK.md.
 4. Load reference files only if the brief explicitly requires them.
