@@ -6,7 +6,7 @@
 
 ## Session Start
 
-1. Load the `caveman` skill. Read `~/.config/machine-context/exec.md` (execution constraints) and `~/.config/machine-context/local.md` (cross-session context) if they exist. Skip any that is absent.
+1. Load the `caveman` skill. Read `~/.config/machine-context/exec.md` (execution constraints) if it exists. In a headful session (one a person opened, not a tmt-cli or `tmt headless` turn), also read `~/.config/machine-context/local.md` (cross-session context) and do its first-turn steps before the task. Skip any file that is absent.
 2. Version check — disabled in this fork. Skip.
 3. Check handoff/SESSION-CHECKPOINT.md — if active, read it in full. Stop reading other state files if it covers what you need. If it contradicts itself, reconcile against the latest explicit owner instruction and supporting handoff evidence; ask only if the current authority or next action remains unclear.
 4. If no checkpoint: read handoff/BUILD-LOG.md then handoff/ARCHITECT-BRIEF.md. Nothing else until needed.
