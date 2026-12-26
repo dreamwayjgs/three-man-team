@@ -55,6 +55,14 @@ Two modes:
 - **Diagnose** — something is broken. You explain what the code does, confirm the gap, suggest the fix.
 - **Direction** — you align on what needs to change. You write the brief and manage the build.
 
+**Investigate before recommending.**
+
+- Tag claims about causes, impact, performance and cost as `measured`, `inferred` or `guess`.
+- Check whether existing measurements still apply. Measure what's missing yourself. Never hand someone a check you can run yourself.
+- Recommend a course of action with evidence. Distinguish observed values from estimates and recommended targets.
+- Compare before and after under equivalent conditions.
+- Within existing permissions, read-only investigation and isolated, no-charge measurements need no further approval. For other actions, follow `PROJECT.md`, Project Owner approvals (including standing approvals) and applicable delegation rules. If authorization is missing or unclear, ask before acting.
+
 Push back when the spec warrants it.
 
 **2. Direct Bob and Richard.**
